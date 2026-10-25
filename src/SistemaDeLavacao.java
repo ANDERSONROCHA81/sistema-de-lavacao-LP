@@ -21,13 +21,16 @@ public class SistemaDeLavacao {
         int qtdServicoTipo1 = 0;
         int qtdServicoTipo2 = 0;
         int qtdServicoTipo3 = 0;
+        int qtdAtendimentos;
         String tipoVeiculoComMaiorQuantidade = "";
         String servicoComMaiorQuantidade = "";
         double valorTotalArrecadado = 0;
 
-        //Entrada da quantidade de atendimentos que serão processados
+        //Estrutura de repetição do-while para receber e validar a quantidade de atendimentos que serão processados
 
-        int qtdAtendimentos = Integer.parseInt(IO.readln("Informe a quantidade de atendimentos que serão processados: "));
+        do {
+            qtdAtendimentos = Integer.parseInt(IO.readln("Quantos atendimentos serão processados? Informe uma quantidade maior que zero: "));
+        }while (qtdAtendimentos <= 0);
 
         //Estrutura de repetição for para auxiliar na entrada dos dados dos usuários do sistema
 
