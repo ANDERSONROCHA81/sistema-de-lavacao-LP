@@ -31,12 +31,14 @@ public class SistemaDeLavacao {
             qtdAtendimentos = Integer.parseInt(IO.readln("Quantos atendimentos serão processados? Informe uma quantidade maior que zero: "));
         } while (qtdAtendimentos <= 0);
 
-        //Estrutura de repetição for para auxiliar na entrada dos dados dos usuários do sistema
+        //Inicialização de variáveis vetores
 
         nomesDosClientes = new String[qtdAtendimentos];
         veiculosDosClientes = new String[qtdAtendimentos];
         servicosEscolhidosPelosClientes = new String[qtdAtendimentos];
         valorASerPago = new double[qtdAtendimentos];
+
+        //Estrutura de repetição for para auxiliar na entrada dos dados dos usuários do sistema
 
         for (int i = 0; i < qtdAtendimentos; i++) {
             System.out.printf("Informe o nome do %dº cliente: ", i + 1);
