@@ -1,141 +1,74 @@
 /*
-* Autores: Anderson Bezerra da Rocha
-*          Denise Pires de Souza
-*          Marcos Antônio Custódio
-* */
+ * Autores: Anderson Bezerra da Rocha
+ *          Denise Pires de Souza
+ *          Marcos Antônio Custódio
+ * */
 
 public class SistemaDeLavacao {
+    //Declaração das variáveis
+
+    static String[] nomesDosClientes;
+    static String[] veiculosDosClientes;
+    static String[] servicosEscolhidosPelosClientes;
+    static String[] tiposDeVeiculos = {"Pequeno", "Médio", "Grande"};
+    static String[] tiposDeServicos = {"Lavação externa", "Lavação externa + interna",
+            "Lavação externa + interna + cera"};
+    static int[][] valoresPorTipoDeVeiculoEServico =
+            {{80, 100, 120}, {100, 120, 140}, {120, 140, 160}};
+    static int veiculoEscolhido;
+    static int servicoEscolhido;
+    static double[] valorASerPago;
+    static int[] quantidadeDeVeiculosPorTipo = {0, 0, 0};
+    static int[] quantidadeDeServicosPorTipo = {0, 0, 0};
+    static int qtdAtendimentos;
+    static double valorTotalArrecadado = 0;
+
     public static void main(String[] args) {
-
-        //Declaração das variáveis
-
-        String nome;
-        String tipoVeiculo = "";
-        int opcaoTipo;
-        String servico = "";
-        int opcaoServico;
-        double valorASerPago = 0;
-        int qtdVeiculoTipo1 = 0;
-        int qtdVeiculoTipo2 = 0;
-        int qtdVeiculoTipo3 = 0;
-        int qtdServicoTipo1 = 0;
-        int qtdServicoTipo2 = 0;
-        int qtdServicoTipo3 = 0;
-        int qtdAtendimentos;
-        String tipoVeiculoComMaiorQuantidade = "";
-        String servicoComMaiorQuantidade = "";
-        double valorTotalArrecadado = 0;
 
         //Estrutura de repetição do-while para receber e validar a quantidade de atendimentos que serão processados
 
         do {
             qtdAtendimentos = Integer.parseInt(IO.readln("Quantos atendimentos serão processados? Informe uma quantidade maior que zero: "));
-        }while (qtdAtendimentos <= 0);
+        } while (qtdAtendimentos <= 0);
 
         //Estrutura de repetição for para auxiliar na entrada dos dados dos usuários do sistema
 
-        for (int i = 1; i <= qtdAtendimentos; i++) {
-            System.out.printf("Informe o nome do %dº cliente: ", i);
-            nome = IO.readln();
+        nomesDosClientes = new String[qtdAtendimentos];
+        veiculosDosClientes = new String[qtdAtendimentos];
+        servicosEscolhidosPelosClientes = new String[qtdAtendimentos];
+        valorASerPago = new double[qtdAtendimentos];
 
-            //Estrutura de repetição do-while para receber e validar o tipo de veículo
+        for (int i = 0; i < qtdAtendimentos; i++) {
+            System.out.printf("Informe o nome do %dº cliente: ", i + 1);
+            nomesDosClientes[i] = IO.readln();
 
-            do {
-                System.out.println("Informe o tipo do veículo, escolhendo uma das opções abaixo: ");
-                System.out.println("1 - Pequeno (populares)");
-                System.out.println("2 - Médio (SUV e picape)");
-                System.out.println("3 - Grande (van e micro-ônibus)");
+            veiculoEscolhido = escolherTipoDeVeiculo(i);
+            servicoEscolhido = escolherTipoDeServico(i);
 
-                opcaoTipo = Integer.parseInt(IO.readln());
-                switch (opcaoTipo) {
-                    case 1:
-                        tipoVeiculo = "Pequeno";
-                        qtdVeiculoTipo1++;
-                        break;
-                    case 2:
-                        tipoVeiculo = "Médio";
-                        qtdVeiculoTipo2++;
-                        break;
-                    case 3:
-                        tipoVeiculo = "Grande";
-                        qtdVeiculoTipo3++;
-                        break;
-                    default:
-                        System.out.println("Opção inválida! Escolha novamente:");
-                }
-            } while (opcaoTipo < 1 || opcaoTipo > 3);
-
-            //Estrutura de repetição do-while para receber e validar o tipo de serviço
-
-            do {
-                System.out.println("Informe o serviço a ser realizado, escolhendo uma das opções abaixo: ");
-                System.out.println("1 - Lavação externa");
-                System.out.println("2 - Lavação externa + interna");
-                System.out.println("3 - Lavação externa + interna + cera");
-
-                opcaoServico = Integer.parseInt(IO.readln());
-                switch (opcaoServico) {
-                    case 1:
-                        servico = "Lavação externa";
-                        qtdServicoTipo1++;
-                        break;
-                    case 2:
-                        servico = "Lavação externa + interna";
-                        qtdServicoTipo2++;
-                        break;
-                    case 3:
-                        servico = "Lavação externa + interna + cera";
-                        qtdServicoTipo3++;
-                        break;
-                    default:
-                        System.out.println("Opção inválida! Escolha novamente:");
-                }
-            } while (opcaoServico < 1 || opcaoServico > 3);
-
-            //Utilização de if-else para calcular o valor do serviço escolhido por cada cliente
-
-            if (opcaoTipo == 1 && opcaoServico == 1) {
-                valorASerPago = 80;
-            } else if (opcaoTipo == 1 && opcaoServico == 2) {
-                valorASerPago = 100;
-            } else if (opcaoTipo == 1 && opcaoServico == 3) {
-                valorASerPago = 120;
-            } else if (opcaoTipo == 2 && opcaoServico == 1) {
-                valorASerPago = 100;
-            } else if (opcaoTipo == 2 && opcaoServico == 2) {
-                valorASerPago = 120;
-            } else if (opcaoTipo == 2 && opcaoServico == 3) {
-                valorASerPago = 140;
-            } else if (opcaoTipo == 3 && opcaoServico == 1) {
-                valorASerPago = 120;
-            } else if (opcaoTipo == 3 && opcaoServico == 2) {
-                valorASerPago = 140;
-            } else if (opcaoTipo == 3 && opcaoServico == 3) {
-                valorASerPago = 160;
-            }
+            valorASerPago[i] = valoresPorTipoDeVeiculoEServico[veiculoEscolhido - 1][servicoEscolhido - 1];
 
             //Cálculo do valor total arrecadado de todos os atendimentos
 
-            valorTotalArrecadado += valorASerPago;
+            valorTotalArrecadado += valorASerPago[i];
 
             //Imprime na tela os dados de cada cliente, junto com os serviços utilizados por cada um
 
-            System.out.printf("Cliente: %s%nTipo de veículo: %s%nServiço contratado: %s%nValor a ser pago: R$ %.2f%n%n", nome, tipoVeiculo, servico, valorASerPago);
+            System.out.printf("Cliente: %s%nTipo de veículo: %s%nServiço contratado: %s%nValor a ser pago: R$ %.2f%n%n",
+                    nomesDosClientes[i], veiculosDosClientes[i], servicosEscolhidosPelosClientes[i], valorASerPago[i]);
         }
 
-        //Imprime na tela os percentuais dos atendimentos pelo tipo do veículo
-
         System.out.println("##################################################\n");
-        System.out.printf("Percentuais dos atendimentos pelo tipo do veículo:%nVeículo tipo 1: %.2f%s%nVeículo tipo 2: %.2f%s%nVeículo tipo 3: %.2f%s%n",
-                ((double) qtdVeiculoTipo1 / qtdAtendimentos) * 100, "%", ((double) qtdVeiculoTipo2 / qtdAtendimentos) * 100, "%", ((double) qtdVeiculoTipo3 / qtdAtendimentos) * 100, "%");
+        System.out.println("Relação geral dos clientes: nome, tipo, serviço e valor pago");
+        for (int i = 0; i < nomesDosClientes.length; i++) {
+            System.out.printf("Cliente: %s%nTipo de veículo: %s%nServiço contratado: %s%nValor a ser pago: R$ %.2f%n%n",
+                    nomesDosClientes[i], veiculosDosClientes[i], servicosEscolhidosPelosClientes[i], valorASerPago[i]);
+        }
         System.out.println("\n##################################################");
 
-        //Imprime na tela os percentuais dos atendimentos pelo serviço
+        //Imprime na tela os percentuais dos atendimentos
 
-        System.out.println("##################################################\n");
-        System.out.printf("Percentuais dos atendimentos pelo serviço:%nLavação externa: %.2f%s%nLavação externa + interna: %.2f%s%nLavação externa + interna + cera: %.2f%s%n",
-                ((double) qtdServicoTipo1 / qtdAtendimentos) * 100, "%", ((double) qtdServicoTipo2 / qtdAtendimentos) * 100, "%", ((double) qtdServicoTipo3 / qtdAtendimentos) * 100, "%");
-        System.out.println("\n##################################################");
+        imprimirPercentuais("Percentuais dos atendimentos pelo tipo do veículo: ", tiposDeVeiculos, quantidadeDeVeiculosPorTipo);
+        imprimirPercentuais("Percentuais dos atendimentos pelo serviço: ", tiposDeServicos, quantidadeDeServicosPorTipo);
 
         //Imprime na tela o valor total arrecadado
 
@@ -143,47 +76,106 @@ public class SistemaDeLavacao {
         System.out.printf("Valor total arrecadado: R$ %.2f%n", valorTotalArrecadado);
         System.out.println("\n##################################################");
 
-        //Compara e imprime na tela qual(is) o(s) tipo(s) do veículo foi(foram) o(s) mais atendido(s)
+        //Compara e imprime na tela quais os tipos de veículos e serviços foram os mais atendidos e utilizados
 
-        if (qtdVeiculoTipo1 > qtdVeiculoTipo2 && qtdVeiculoTipo1 > qtdVeiculoTipo3) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 1";
-        } else if (qtdVeiculoTipo2 > qtdVeiculoTipo1 && qtdVeiculoTipo2 > qtdVeiculoTipo3) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 2";
-        } else if (qtdVeiculoTipo3 > qtdVeiculoTipo1 && qtdVeiculoTipo3 > qtdVeiculoTipo2) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 3";
-        }else if (qtdVeiculoTipo1 == qtdVeiculoTipo2 && qtdVeiculoTipo1 == qtdVeiculoTipo3) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 1, Tipo 2 e Tipo 3";
-        } else if (qtdVeiculoTipo1 == qtdVeiculoTipo2) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 1 e Tipo 2";
-        }else if (qtdVeiculoTipo1 == qtdVeiculoTipo3) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 1 e Tipo 3";
-        }else if (qtdVeiculoTipo2 == qtdVeiculoTipo3) {
-            tipoVeiculoComMaiorQuantidade = "Tipo 2 e Tipo 3";
+        imprimirOsMaisAtendidos("Tipo(s) de veículo(s) mais atendido(s): ", tiposDeVeiculos, quantidadeDeVeiculosPorTipo);
+        imprimirOsMaisAtendidos("Tipo(s) de serviço(s) mais utilizado(s): ", tiposDeServicos, quantidadeDeServicosPorTipo);
+
+        int encontrado = 0;
+        int tipoEscolhido;
+        char escolhido = IO.readln("Deseja imprimir um relatório específico sobre determinado tipo de veículo? s/n ").charAt(0);
+        if (escolhido == 's') {
+            do {
+                tipoEscolhido = Integer.parseInt(IO.readln("Escolha o tipo: 1, 2 ou 3: "));
+                for (int i = 0; i < veiculosDosClientes.length; i++) {
+                    if (veiculosDosClientes[i].equals(tiposDeVeiculos[tipoEscolhido - 1])) {
+                        encontrado++;
+                        System.out.printf("%nCliente: %s%nServiço contratado: %s%nValor pago: R$ %.2f%n",
+                                nomesDosClientes[i], servicosEscolhidosPelosClientes[i], valorASerPago[i]);
+                    }
+                }
+            } while (tipoEscolhido <= 0 || tipoEscolhido > 3);
+            if (encontrado == 0) {
+                System.out.println("Veículo não encontrado.");
+            }
+        } else {
+            System.out.println("Obrigado e até logo!");
+        }
+
+    }
+
+    public static void imprimirOsMaisAtendidos(String texto, String[] tipos, int[] quantidades) {
+        String tipoComMaiorQuantidade = "";
+
+        if (quantidades[0] > quantidades[1] && quantidades[0] > quantidades[2]) {
+            tipoComMaiorQuantidade = tipos[0];
+        } else if (quantidades[1] > quantidades[0] && quantidades[1] > quantidades[2]) {
+            tipoComMaiorQuantidade = tipos[1];
+        } else if (quantidades[2] > quantidades[0] && quantidades[2] > quantidades[1]) {
+            tipoComMaiorQuantidade = tipos[2];
+        } else if (quantidades[0] == quantidades[1] && quantidades[0] == quantidades[2]) {
+            tipoComMaiorQuantidade = String.format("%s, %s e %s", tipos[0], tipos[1], tipos[2]);
+        } else if (quantidades[0] == quantidades[1]) {
+            tipoComMaiorQuantidade = String.format("%s e %s", tipos[0], tipos[1]);
+        } else if (quantidades[0] == quantidades[2]) {
+            tipoComMaiorQuantidade = String.format("%s e %s", tipos[0], tipos[2]);
+        } else if (quantidades[1] == quantidades[2]) {
+            tipoComMaiorQuantidade = String.format("%s e %s", tipos[1], tipos[2]);
         }
         System.out.println("##################################################\n");
-        System.out.printf("Tipo(s) de veículo(s) mais atendido(s): %s%n", tipoVeiculoComMaiorQuantidade);
+        System.out.printf("%s%n%s%n", texto, tipoComMaiorQuantidade);
         System.out.println("\n##################################################");
+    }
 
-        //Compara e imprime na tela qual(is) o(s) serviço(s) foi(foram) o(s) mais atendido(s)
+    public static int escolherTipoDeVeiculo(int indice) {
+        //Estrutura de repetição do-while para receber e validar o tipo de veículo
+        int escolha;
+        do {
+            System.out.println("Informe o tipo do veículo, escolhendo uma das opções abaixo: ");
+            System.out.println("1 - Pequeno (populares)");
+            System.out.println("2 - Médio (SUV e picape)");
+            System.out.println("3 - Grande (van e micro-ônibus)");
 
-        if (qtdServicoTipo1 > qtdServicoTipo2 && qtdServicoTipo1 > qtdServicoTipo3) {
-            servicoComMaiorQuantidade = "Lavação externa";
-        } else if (qtdServicoTipo2 > qtdServicoTipo1 && qtdServicoTipo2 > qtdServicoTipo3) {
-            servicoComMaiorQuantidade = "Lavação externa + interna";
-        } else if (qtdServicoTipo3 > qtdServicoTipo1 && qtdServicoTipo3 > qtdServicoTipo2) {
-            servicoComMaiorQuantidade = "Lavação externa + interna + cera";
-        }else if (qtdServicoTipo1 == qtdServicoTipo2 && qtdServicoTipo1 == qtdServicoTipo3) {
-            servicoComMaiorQuantidade = "Lavação externa, Lavação externa + interna e Lavação externa + interna + cera";
-        }else if (qtdServicoTipo1 == qtdServicoTipo2) {
-            servicoComMaiorQuantidade = "Lavação externa e Lavação externa + interna";
-        }else if (qtdServicoTipo1 == qtdServicoTipo3) {
-            servicoComMaiorQuantidade = "Lavação externa e Lavação externa + interna + cera";
-        }else if (qtdServicoTipo2 == qtdServicoTipo3) {
-            servicoComMaiorQuantidade = "Lavação externa + interna e Lavação externa + interna + cera";
-        }
+            escolha = Integer.parseInt(IO.readln());
 
+            if (escolha >= 1 && escolha <= 3) {
+                veiculosDosClientes[indice] = tiposDeVeiculos[escolha - 1];
+                quantidadeDeVeiculosPorTipo[escolha - 1]++;
+            } else {
+                System.out.println("Opção inválida! Escolha novamente:");
+            }
+        } while (escolha < 1 || escolha > 3);
+        return escolha;
+    }
+
+    public static int escolherTipoDeServico(int indice) {
+        //Estrutura de repetição do-while para receber e validar o tipo de serviço
+        int escolha;
+        do {
+            System.out.println("Informe o serviço a ser realizado, escolhendo uma das opções abaixo: ");
+            System.out.println("1 - Lavação externa");
+            System.out.println("2 - Lavação externa + interna");
+            System.out.println("3 - Lavação externa + interna + cera");
+
+            escolha = Integer.parseInt(IO.readln());
+
+            if (escolha >= 1 && escolha <= 3) {
+                servicosEscolhidosPelosClientes[indice] = tiposDeServicos[escolha - 1];
+                quantidadeDeServicosPorTipo[escolha - 1]++;
+            } else {
+                System.out.println("Opção inválida! Escolha novamente:");
+            }
+        } while (escolha < 1 || escolha > 3);
+        return escolha;
+    }
+
+    public static void imprimirPercentuais(String texto, String[] tipos, int[] quantidades) {
         System.out.println("##################################################\n");
-        System.out.printf("Tipo(s) de serviço(s) mais utilizado(s): %s%n", servicoComMaiorQuantidade);
+        System.out.println(texto);
+        for (int i = 0; i < quantidades.length; i++) {
+            System.out.printf("%s: %.2f%s%n",
+                    tipos[i], ((double) quantidades[i] / qtdAtendimentos) * 100, "%");
+        }
         System.out.println("\n##################################################");
     }
 }
