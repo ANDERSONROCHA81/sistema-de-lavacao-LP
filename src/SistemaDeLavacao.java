@@ -81,6 +81,8 @@ public class SistemaDeLavacao {
         imprimirOsMaisAtendidos("Tipo(s) de veículo(s) mais atendido(s): ", tiposDeVeiculos, quantidadeDeVeiculosPorTipo);
         imprimirOsMaisAtendidos("Tipo(s) de serviço(s) mais utilizado(s): ", tiposDeServicos, quantidadeDeServicosPorTipo);
 
+        // Imprime relatório específico sobre determinado tipo de veículo
+
         int encontrado = 0;
         int tipoEscolhido;
         char escolhido = IO.readln("Deseja imprimir um relatório específico sobre determinado tipo de veículo? s/n ").charAt(0);
